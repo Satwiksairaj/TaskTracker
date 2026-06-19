@@ -1,16 +1,9 @@
-import { Router } from "express";
-import {
-  registerUser,
-  loginUser,
-  logoutUser,
-  getUserProfile,
-} from "../controllers/authController.js";
-import { protect } from "../middleware/authMiddleware.js";
+const express = require('express');
+const { getUser } = require('../controllers/authController');
+const { protect } = require('../middleware/authMiddleware');
 
-const router = Router();
-router.post("/register", registerUser);
-router.post("/login", loginUser);
-router.get("/logout", logoutUser);
-router.get("/profile", protect, getUserProfile);
+const router = express.Router();
 
-export default router;
+router.route('/:id').get(protect, getUser);
+
+module.exports = router;

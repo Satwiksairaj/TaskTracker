@@ -1,8 +1,9 @@
-import express from 'express';
+const express = require('express');
+const { getUser } = require('../controllers/authController');
+const { protect } = require('../middleware/authMiddleware');
+
 const router = express.Router();
 
-router.get('/test', (req, res) => {
-  res.send('API is working ✅');
-});
+router.route('/:id').get(protect, getUser);
 
-export default router;
+module.exports = router;
