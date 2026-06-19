@@ -1,14 +1,9 @@
-import { Router } from "express";
-import {
-  getTasks,
-  createTask,
-  updateTask,
-  deleteTask,
-} from "../controllers/taskController.js";
-import { protect } from "../middleware/authMiddleware.js";
+const express = require('express');
+const { getTasks } = require('../controllers/taskController');
+const { protect } = require('../middleware/authMiddleware');
 
-const router = Router();
-router.route("/").get(protect, getTasks).post(protect, createTask);
-router.route("/:id").put(protect, updateTask).delete(protect, deleteTask);
+const router = express.Router();
 
-export default router;
+router.route('/').get(protect, getTasks);
+
+module.exports = router;

@@ -1,11 +1,23 @@
-import React, { useContext, type JSX } from 'react';
-import { Navigate, Outlet } from 'react-router-dom';
-import AuthContext from '../context/AuthContext';
+import React from 'react';
+import { Route, Redirect } from 'react-router-dom';
 
-const PrivateRoute = (): JSX.Element => {
-  const { user, loading } = useContext(AuthContext);
-  if (loading) return <div>Loading...</div>;
-  return user ? <Outlet /> : <Navigate to="/login" replace />;
+interface PrivateRouteProps {
+  component: React.ComponentType<any>;
+  path: string;
+  exact?: boolean;
+}
+
+const PrivateRoute: React.FC<PrivateRouteProps> = ({ component: Component, ...rest }) => {
+  const isAuthenticated = true; // Replace with actual authentication logic
+
+  return (
+    <Route
+      {...rest}
+      render={(props) =>
+        isAuthenticated ? <Component {...props} /> : <Redirect to="/login" />
+      }
+    />
+  );
 };
 
 export default PrivateRoute;
